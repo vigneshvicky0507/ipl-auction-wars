@@ -442,7 +442,7 @@ function skipPlayer() {
     shuffleArray(aiTeams);
 
     aiTeams.forEach((teamId, idx) => {
-      const delay = AIEngine.getThinkTime(teamId) + idx * 300;
+      const delay = 1000 + Math.random() * 1000;
 
       const timeout = setTimeout(() => {
         if (_state.phase !== 'bidding') return;
