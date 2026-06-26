@@ -1,0 +1,420 @@
+/* ================================================
+   IPL AUCTION WARS — home.css
+   Home Screen, Team Selection, SP Setup styles
+   ================================================ */
+
+/* ── Home Screen ────────────────────────────────── */
+#screen-home {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,215,0,0.05) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,100,0,0.04) 0%, transparent 50%),
+    var(--c-bg);
+  align-items: center;
+  justify-content: space-between;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Particle background */
+.home-bg-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.home-bg-particles .particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--c-gold);
+  border-radius: 50%;
+  opacity: 0;
+  animation: particleFloat var(--dur, 8s) var(--delay, 0s) infinite;
+}
+
+@keyframes particleFloat {
+  0%   { opacity: 0; transform: translateY(0) scale(0.5); }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.4; }
+  100% { opacity: 0; transform: translateY(-100vh) scale(1.5); }
+}
+
+/* Header */
+.home-header {
+  width: 100%;
+  padding: var(--sp-10) var(--sp-8) var(--sp-6);
+  display: flex;
+  justify-content: center;
+}
+
+.home-logo-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+}
+
+.home-logo-badge {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--c-gold) 0%, var(--c-gold-dark) 100%);
+  border-radius: var(--r-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-gold), 0 0 0 1px rgba(255,215,0,0.2);
+  flex-shrink: 0;
+}
+
+.home-logo-ipl {
+  font-family: var(--font-data);
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #0a0a0f;
+  letter-spacing: 0.08em;
+}
+
+.home-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--c-gold-light) 0%, var(--c-gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.home-subtitle {
+  font-size: var(--text-sm);
+  color: var(--c-text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tagline */
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-10);
+  padding: var(--sp-6);
+}
+
+.home-tagline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  text-align: center;
+}
+
+.tagline-line {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 400;
+  color: var(--c-text-secondary);
+  letter-spacing: 0.04em;
+}
+
+.tagline-line.accent {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--c-gold);
+  text-shadow: 0 0 30px rgba(255,215,0,0.3);
+}
+
+/* Home buttons */
+.home-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: 100%;
+  max-width: 400px;
+}
+
+.home-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-6);
+  text-align: left;
+  width: 100%;
+  border-radius: var(--r-lg);
+  transition: all var(--trans-base);
+}
+
+/* Primary home button */
+.home-btn.btn-primary {
+  background: linear-gradient(135deg, var(--c-gold) 0%, var(--c-gold-dark) 100%);
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.home-btn.btn-secondary {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.home-btn.btn-ghost {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+.btn-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+
+.btn-label {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.btn-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.home-btn.btn-primary .btn-label,
+.home-btn.btn-primary .btn-desc {
+  color: #0a0a0f;
+}
+
+/* Footer */
+.home-footer {
+  width: 100%;
+  padding: var(--sp-5);
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--c-text-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ── Team Selection Screen ──────────────────────── */
+#screen-team-select {
+  background: var(--c-bg);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--sp-4);
+  padding: var(--sp-6) var(--sp-8);
+  flex: 1;
+}
+
+.team-card {
+  background: var(--c-surface);
+  border: 2px solid var(--c-border);
+  border-radius: var(--r-lg);
+  padding: var(--sp-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  cursor: pointer;
+  transition: all var(--trans-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.team-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--team-color, rgba(255,215,0,0.05));
+  opacity: 0;
+  transition: opacity var(--trans-base);
+}
+
+.team-card:hover {
+  border-color: var(--c-border-bright);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.team-card:hover::before { opacity: 1; }
+
+.team-card.selected {
+  border-color: var(--c-gold);
+  background: var(--c-surface-2);
+  box-shadow: var(--shadow-gold), 0 0 0 2px rgba(255,215,0,0.1);
+}
+
+.team-card.selected::before { opacity: 1; }
+
+.team-card-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-full);
+  background: var(--c-surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border: 2px solid var(--c-border);
+  position: relative;
+  z-index: 1;
+}
+
+.team-card-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--c-text-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.team-card-full {
+  font-size: var(--text-xs);
+  color: var(--c-text-muted);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.team-card-city {
+  font-size: var(--text-xs);
+  color: var(--c-text-secondary);
+  position: relative;
+  z-index: 1;
+}
+
+.team-selected-badge {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  width: 22px;
+  height: 22px;
+  background: var(--c-gold);
+  border-radius: var(--r-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity var(--trans-fast);
+  z-index: 2;
+}
+
+.team-card.selected .team-selected-badge { opacity: 1; }
+
+.team-select-actions {
+  padding: var(--sp-6) var(--sp-8);
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid var(--c-border);
+}
+
+/* ── SP Setup Screen ────────────────────────────── */
+#screen-sp-setup {
+  background: var(--c-bg);
+  align-items: center;
+}
+
+.setup-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: var(--r-xl);
+  padding: var(--sp-8);
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  margin: var(--sp-6) auto;
+}
+
+.setup-team-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--c-surface-2);
+  border-radius: var(--r-lg);
+  border: 1px solid var(--c-border);
+}
+
+.setup-team-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-full);
+  background: var(--c-surface-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.setup-team-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.setup-team-name {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--c-text-primary);
+}
+
+.setup-team-full {
+  font-size: var(--text-sm);
+  color: var(--c-text-secondary);
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .home-header { padding: var(--sp-6) var(--sp-4) var(--sp-4); }
+
+  .home-logo-wrap { gap: var(--sp-3); }
+  .home-logo-badge { width: 56px; height: 56px; }
+  .home-logo-ipl { font-size: 1.1rem; }
+  .home-title { font-size: var(--text-2xl); }
+
+  .home-main { padding: var(--sp-4); }
+  .tagline-line { font-size: var(--text-lg); }
+  .tagline-line.accent { font-size: var(--text-xl); }
+
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: var(--sp-4);
+    gap: var(--sp-3);
+  }
+
+  .setup-card {
+    margin: var(--sp-4);
+    padding: var(--sp-5);
+  }
+}

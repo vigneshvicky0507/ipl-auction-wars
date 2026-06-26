@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ================================================
+       IPL AUCTION WARS
+       Main HTML Entry Point
+       Version: 1.0.0
+  ================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IPL Auction Wars - The Ultimate IPL Auction Simulator" />
+  <title>IPL Auction Wars 🏏</title>
+
+  <!-- Google Fonts: Rajdhani (display), Inter (body), Orbitron (data/numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <link rel="stylesheet" href="css/lobby.css" />
+  <link rel="stylesheet" href="css/auction.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/results.css" />
+  <link rel="stylesheet" href="css/settings.css" />
+
+  <!-- Firebase SDKs (v9 compat mode for easier usage) -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+
+<body>
+
+  <!-- ================================================
+       LOADING SCREEN
+  ================================================ -->
+  <div id="screen-loading" class="screen active">
+    <div class="loading-inner">
+      <div class="loading-logo">
+        <span class="logo-ipl">IPL</span>
+        <span class="logo-auction">AUCTION WARS</span>
+      </div>
+      <div class="loading-bat-anim">🏏</div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+      <p class="loading-text" id="loading-text">Initializing Auction House…</p>
+    </div>
+  </div>
+
+  <!-- ================================================
+       HOME SCREEN
+  ================================================ -->
+  <div id="screen-home" class="screen">
+    <div class="home-bg-particles" id="home-particles"></div>
+    <header class="home-header">
+      <div class="home-logo-wrap">
+        <div class="home-logo-badge">
+          <span class="home-logo-ipl">IPL</span>
+        </div>
+        <div class="home-logo-text">
+          <h1 class="home-title">AUCTION WARS</h1>
+          <p class="home-subtitle">The Ultimate IPL Auction Simulator</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="home-main">
+      <div class="home-tagline">
+        <span class="tagline-line">Build your team.</span>
+        <span class="tagline-line accent">Own the auction.</span>
+      </div>
+
+      <div class="home-buttons">
+        <button class="btn-primary home-btn" id="btn-single-player">
+          <span class="btn-icon">🏏</span>
+          <span class="btn-label">Single Player</span>
+          <span class="btn-desc">Compete against 9 AI franchises</span>
+        </button>
+        <button class="btn-secondary home-btn" id="btn-multiplayer">
+          <span class="btn-icon">🌐</span>
+          <span class="btn-label">Multiplayer</span>
+          <span class="btn-desc">Host or join a live room</span>
+        </button>
+        <button class="btn-ghost home-btn" id="btn-settings">
+          <span class="btn-icon">⚙️</span>
+          <span class="btn-label">Settings</span>
+          <span class="btn-desc">Configure auction rules</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="home-footer">
+      <p>Season 2025 • Auction House Edition</p>
+    </footer>
+  </div>
+
+  <!-- ================================================
+       TEAM SELECTION SCREEN
+  ================================================ -->
+  <div id="screen-team-select" class="screen">
+    <div class="page-header">
+      <button class="btn-back" id="back-from-team-select">← Back</button>
+      <h2 class="page-title">Choose Your Franchise</h2>
+      <p class="page-subtitle">Select the team you will manage in this auction</p>
+    </div>
+
+    <div class="team-grid" id="team-grid">
+      <!-- Populated by JS: teams.js -->
+    </div>
+
+    <div class="team-select-actions">
+      <button class="btn-primary btn-large" id="btn-confirm-team" disabled>
+        Confirm Selection →
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================
+       SINGLE PLAYER SETUP SCREEN
+  ================================================ -->
+  <div id="screen-sp-setup" class="screen">
+    <div class="page-header">
+      <button class="btn-back" id="back-from-sp-setup">← Back</button>
+      <h2 class="page-title">Auction Setup</h2>
+      <p class="page-subtitle">Configure the auction parameters</p>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-team-preview" id="setup-team-preview">
+        <!-- Selected team preview -->
+      </div>
+
+      <div class="setup-form">
+        <div class="form-group">
+          <label class="form-label">Auction Purse per Team</label>
+          <select class="form-select" id="setup-purse">
+            <option value="80">₹80 Crore (Standard)</option>
+            <option value="100">₹100 Crore (High)</option>
+            <option value="120">₹120 Crore (Mega)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Squad Size</label>
+          <select class="form-select" id="setup-squad-size">
+            <option value="15">15 Players (Standard)</option>
+            <option value="20">20 Players (Extended)</option>
+            <option value="25">25 Players (Full)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Timer Duration (seconds)</label>
+          <select class="form-select" id="setup-timer">
+            <option value="20">20 Seconds</option>
+            <option value="30">30 Seconds</option>
+            <option value="15">15 Seconds (Fast)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">AI Difficulty</label>
+          <select class="form-select" id="setup-difficulty">
+            <option value="medium">Medium</option>
+            <option value="easy">Easy</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary btn-large" id="btn-start-auction">
+        🔨 Start Auction
+      </button>
+    </div>
+  </div>
+
+  <!-- ================================================
+       MULTIPLAYER LOBBY SCREEN
+  ================================================ -->
+  <div id="screen-lobby" class="screen">
+    <div class="page-header">
+      <button class="btn-back" id="back-from-lobby">← Back</button>
+      <h2 class="page-title">Multiplayer Lobby</h2>
+    </div>
+
+    <div class="lobby-container">
+      <div class="lobby-tabs">
+        <button class="lobby-tab active" data-tab="host">Host a Room</button>
+        <button class="lobby-tab" data-tab="join">Join a Room</button>
+      </div>
+
+      <!-- Host Panel -->
+      <div class="lobby-panel active" id="panel-host">
+        <div class="lobby-form">
+          <div class="form-group">
+            <label class="form-label">Your Display Name</label>
+            <input type="text" class="form-input" id="host-name" placeholder="Enter your name" maxlength="20" />
+          </div>
+          <button class="btn-primary" id="btn-create-room">Create Room →</button>
+        </div>
+        <div class="room-code-display" id="room-code-display" style="display:none">
+          <p class="room-code-label">Room Code</p>
+          <p class="room-code-value" id="room-code-value">------</p>
+          <p class="room-code-hint">Share this code with your friends</p>
+          <div class="lobby-players-list" id="lobby-players-list">
+            <!-- Live players list -->
+          </div>
+          <button class="btn-primary" id="btn-start-mp-auction">Start Auction →</button>
+        </div>
+      </div>
+
+      <!-- Join Panel -->
+      <div class="lobby-panel" id="panel-join">
+        <div class="lobby-form">
+          <div class="form-group">
+            <label class="form-label">Your Display Name</label>
+            <input type="text" class="form-input" id="join-name" placeholder="Enter your name" maxlength="20" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Room Code</label>
+            <input type="text" class="form-input" id="join-code" placeholder="Enter 6-digit code" maxlength="6" style="text-transform:uppercase;letter-spacing:4px" />
+          </div>
+          <button class="btn-primary" id="btn-join-room">Join Room →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================
+       AUCTION ROOM SCREEN
+  ================================================ -->
+  <div id="screen-auction" class="screen">
+
+    <!-- Top bar: auction info -->
+    <div class="auction-topbar">
+      <div class="auction-topbar-left">
+        <span class="auction-set-badge" id="auction-set-badge">MARQUEE SET</span>
+        <span class="auction-player-count" id="auction-player-count">Player 1 of 100</span>
+      </div>
+      <div class="auction-topbar-center">
+        <span class="auction-logo-title">🏏 IPL AUCTION WARS</span>
+      </div>
+      <div class="auction-topbar-right">
+        <button class="btn-ghost btn-sm" id="btn-view-squads">📋 Squads</button>
+        <button class="btn-ghost btn-sm" id="btn-toggle-commentary">💬 Commentary</button>
+      </div>
+    </div>
+
+    <!-- Main auction stage -->
+    <div class="auction-stage">
+
+      <!-- Left: Team purse sidebar -->
+      <aside class="auction-sidebar-left" id="auction-sidebar-left">
+        <h3 class="sidebar-title">Team Purses</h3>
+        <div class="team-purse-list" id="team-purse-list">
+          <!-- Populated by JS -->
+        </div>
+      </aside>
+
+      <!-- Center: Player card + bidding -->
+      <main class="auction-center">
+
+        <!-- Auctioneer stage -->
+        <div class="auctioneer-stage">
+          <div class="auctioneer-avatar">🎩</div>
+          <div class="auctioneer-speech" id="auctioneer-speech">
+            Welcome to the IPL Auction!
+          </div>
+        </div>
+
+        <!-- Player presentation card -->
+        <div class="player-card-wrap" id="player-card-wrap">
+          <div class="player-card" id="player-card">
+            <div class="player-card-top">
+              <div class="player-avatar" id="player-avatar">🏏</div>
+              <div class="player-info">
+                <h2 class="player-name" id="player-name">-</h2>
+                <div class="player-meta">
+                  <span class="player-role" id="player-role">-</span>
+                  <span class="player-country" id="player-country">-</span>
+                  <span class="player-age" id="player-age">Age -</span>
+                </div>
+                <div class="player-rating-wrap">
+                  <span class="player-rating-label">Rating</span>
+                  <span class="player-rating-value" id="player-rating">-</span>
+                </div>
+              </div>
+            </div>
+            <div class="player-card-bottom">
+              <div class="player-stat">
+                <span class="stat-label">Base Price</span>
+                <span class="stat-value" id="player-base-price">-</span>
+              </div>
+              <div class="player-stat">
+                <span class="stat-label">Form</span>
+                <span class="stat-value" id="player-form">-</span>
+              </div>
+              <div class="player-stat">
+                <span class="stat-label">Type</span>
+                <span class="stat-value" id="player-type">-</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SOLD / UNSOLD overlay -->
+          <div class="auction-result-overlay" id="auction-result-overlay">
+            <span class="overlay-text" id="overlay-text">SOLD!</span>
+            <span class="overlay-team" id="overlay-team"></span>
+            <span class="overlay-price" id="overlay-price"></span>
+          </div>
+        </div>
+
+        <!-- Bidding panel -->
+        <div class="bid-panel" id="bid-panel">
+          <div class="current-bid-display">
+            <div class="bid-amount-wrap">
+              <span class="bid-label">Current Bid</span>
+              <span class="bid-amount" id="current-bid-amount">₹0 Cr</span>
+            </div>
+            <div class="bid-leader-wrap">
+              <span class="bid-label">Highest Bidder</span>
+              <span class="bid-leader" id="current-bid-leader">—</span>
+            </div>
+            <div class="bid-timer-wrap">
+              <svg class="timer-ring" viewBox="0 0 60 60">
+                <circle class="timer-ring-bg" cx="30" cy="30" r="26"/>
+                <circle class="timer-ring-fg" id="timer-ring-fg" cx="30" cy="30" r="26"/>
+              </svg>
+              <span class="bid-timer" id="bid-timer">20</span>
+            </div>
+          </div>
+
+          <!-- Bid action buttons (player's team only) -->
+          <div class="bid-actions" id="bid-actions">
+            <button class="btn-bid" data-increment="0.25" id="btn-bid-025">+₹0.25 Cr</button>
+            <button class="btn-bid" data-increment="0.50" id="btn-bid-050">+₹0.50 Cr</button>
+            <button class="btn-bid" data-increment="1.00" id="btn-bid-100">+₹1 Cr</button>
+            <button class="btn-pass" id="btn-pass">PASS</button>
+            <button class="btn-skip" id="btn-skip-player">SKIP PLAYER</button>
+          </div>
+
+          <!-- Going once / twice display -->
+          <div class="going-display" id="going-display"></div>
+        </div>
+
+      </main>
+
+      <!-- Right: Bid history + commentary -->
+      <aside class="auction-sidebar-right">
+
+        <div class="bid-history-panel">
+          <h3 class="sidebar-title">Bid History</h3>
+          <div class="bid-history-list" id="bid-history-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="commentary-panel" id="commentary-panel">
+          <h3 class="sidebar-title">🎙️ Commentary</h3>
+          <div class="commentary-list" id="commentary-list">
+            <!-- Commentary lines -->
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- ================================================
+       TEAM DASHBOARD / SQUAD VIEWER (Modal)
+  ================================================ -->
+  <div id="screen-dashboard" class="screen modal-screen">
+    <div class="modal-overlay" id="modal-overlay"></div>
+    <div class="dashboard-modal">
+      <div class="dashboard-header">
+        <h2 class="dashboard-title" id="dashboard-title">My Squad</h2>
+        <button class="btn-close" id="close-dashboard">✕</button>
+      </div>
+
+      <div class="dashboard-tabs">
+        <button class="dashboard-tab active" data-dteam="my">My Squad</button>
+        <!-- AI team tabs populated dynamically -->
+      </div>
+
+      <div class="dashboard-body" id="dashboard-body">
+        <!-- Squad cards for selected team -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================
+       ACCELERATED AUCTION SCREEN
+  ================================================ -->
+  <div id="screen-accelerated" class="screen">
+    <div class="page-header accent-header">
+      <h2 class="page-title">⚡ Accelerated Auction</h2>
+      <p class="page-subtitle">Unsold players get one more chance — faster bidding, last call!</p>
+    </div>
+    <!-- Reuses auction stage layout; controlled by auction.js -->
+    <div class="auction-stage" id="accelerated-stage">
+      <p class="accel-placeholder">Loading unsold players…</p>
+    </div>
+  </div>
+
+  <!-- ================================================
+       RESULTS SCREEN
+  ================================================ -->
+  <div id="screen-results" class="screen">
+    <div class="results-hero">
+      <div class="results-trophy">🏆</div>
+      <h2 class="results-title">Auction Complete!</h2>
+      <p class="results-subtitle">Here's how every franchise fared</p>
+    </div>
+
+    <div class="results-awards" id="results-awards">
+      <!-- Award cards: Best Squad, Highest Rated, Smartest Buyer, etc. -->
+    </div>
+
+    <div class="results-table-wrap">
+      <h3 class="results-section-title">All Franchises</h3>
+      <div class="results-table" id="results-table">
+        <!-- Results rows -->
+      </div>
+    </div>
+
+    <div class="results-actions">
+      <button class="btn-primary" id="btn-play-again">Play Again</button>
+      <button class="btn-ghost" id="btn-results-home">Home</button>
+    </div>
+  </div>
+
+  <!-- ================================================
+       SETTINGS SCREEN
+  ================================================ -->
+  <div id="screen-settings" class="screen">
+    <div class="page-header">
+      <button class="btn-back" id="back-from-settings">← Back</button>
+      <h2 class="page-title">Settings</h2>
+    </div>
+
+    <div class="settings-container">
+      <div class="settings-section">
+        <h3 class="settings-section-title">Auction Rules</h3>
+        <div class="settings-grid" id="settings-grid">
+          <!-- Populated by settings.js -->
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="settings-section-title">Data</h3>
+        <div class="settings-actions">
+          <button class="btn-ghost" id="btn-clear-save">🗑 Clear Saved Game</button>
+          <button class="btn-ghost" id="btn-export-squad">📤 Export Final Squads</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3 class="settings-section-title">About</h3>
+        <p class="settings-about">IPL Auction Wars v1.0 — A fan-made auction simulator for entertainment purposes only. Not affiliated with BCCI or IPL.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================
+       GLOBAL NOTIFICATION TOAST
+  ================================================ -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ================================================
+       HAMMER ANIMATION OVERLAY
+  ================================================ -->
+  <div class="hammer-overlay" id="hammer-overlay">
+    <div class="hammer-inner">
+      <span class="hammer-emoji">🔨</span>
+      <span class="hammer-text" id="hammer-text">SOLD!</span>
+    </div>
+  </div>
+
+  <!-- ================================================
+       JAVASCRIPT MODULES (order matters)
+  ================================================ -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/teams.js"></script>
+  <script src="js/players.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/aiTeams.js"></script>
+  <script src="js/auction.js"></script>
+  <script src="js/lobby.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
